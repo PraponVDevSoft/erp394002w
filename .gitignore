@@ -17,3 +17,6 @@ gradle-wrapper*
 
 # Local (filled-in) copies of template scripts — never commit these
 scripts/local/
+
+# Backup of 3.9.3 sources before porting to 3.9.4
+base/src.bak-*/

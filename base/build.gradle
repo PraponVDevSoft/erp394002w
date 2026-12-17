@@ -15,8 +15,8 @@ plugins {
 }
 
 java {
-	sourceCompatibility = JavaVersion.VERSION_17
-	targetCompatibility = JavaVersion.VERSION_17
+	sourceCompatibility = JavaVersion.VERSION_11
+	targetCompatibility = JavaVersion.VERSION_11
 	withJavadocJar()
 	withSourcesJar()
 }
@@ -84,14 +84,17 @@ dependencies {
 	api "${baseGroupId}:jasperreports:${baseVersion}"
 
 	// ADempiere Stack Libraries
+	// Versions lowered to what Maven Central has (no GitHub Packages token). Upstream:
+	// pos-improvements 1.0.4, business-processors 1.1.8, kafka-connector 1.5.1, s3-connector 1.0.7, grpc-utils 1.6.4
+	api "${baseGroupId}:swing:v${baseVersion}"                  // Swing client classes
 	api "${baseGroupId}:adempiere-dashboard-improvements:1.0.8" // Dashboard Improvements
-	api "${baseGroupId}:adempiere-pos-improvements:1.0.4"       // Point Of Sales Improvements
-	api "${baseGroupId}:adempiere-business-processors:1.1.8"    // Business Processors (To Task's and Schedulers)
-	api "${baseGroupId}:adempiere-kafka-connector:1.5.1"        // Engine as Queue
+	api "${baseGroupId}:adempiere-pos-improvements:1.0.2"       // Point Of Sales Improvements
+	api "${baseGroupId}:adempiere-business-processors:1.1.5"    // Business Processors (To Task's and Schedulers)
+	api "${baseGroupId}:adempiere-kafka-connector:1.4.2"        // Engine as Queue
 	api "${baseGroupId}:adempiere-jwt-token:1.0.4"              // Third part access using JWT
 	api "${baseGroupId}:adempiere-open-id-connector:1.0.0"      // Keycloak and Okta connector (Open-ID based)
-	api "${baseGroupId}:adempiere-s3-connector:1.0.7"           // AWS S3 Connector for file storage
-	api "${baseGroupId}:adempiere-grpc-utils:1.6.4"
+	api "${baseGroupId}:adempiere-s3-connector:1.0.5"           // AWS S3 Connector for file storage
+	api "${baseGroupId}:adempiere-grpc-utils:1.4.8"
 
 	// ADempiere External Libraries
 	compileOnly 'org.apache.tomcat:annotations-api:6.0.53'
@@ -238,4 +241,13 @@ signing {
 	def signingPassword = findProperty("signingPassword")
 	useInMemoryPgpKeys(signingKey, signingPassword)
 	sign publishing.publications.mavenJava
+}
+
+// Target Java 11 (ADempiere runtime on the test server). Sources contain Thai text.
+tasks.withType(JavaCompile) {
+	options.encoding = 'UTF-8'
+	options.release = 11
+}
+tasks.withType(Javadoc) {
+	options.encoding = 'UTF-8'
 }
